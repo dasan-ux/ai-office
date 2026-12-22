@@ -1,0 +1,51 @@
+:root{
+  --bg:#0c0e14;--panel:#131620;--panel2:#1a1e2b;--border:#272d40;
+  --text:#eef0f7;--muted:#8b93a7;--accent:#6c5ce7;--green:#22c55e;
+  --amber:#f59e0b;--blue:#38bdf8;--danger:#ef4444;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100dvh}
+.topbar{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--border);background:var(--panel)}
+.topbar h1{font-size:18px}
+.tagline{color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:340px 300px 1fr;gap:14px;padding:14px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px}
+.panel h2{font-size:14px;margin-bottom:12px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:10px}
+textarea,input[type=text]{width:100%;margin-top:5px;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:9px 10px;color:var(--text);font:inherit;font-size:13px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--accent)}
+.flags{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.flags label{margin:0;color:var(--text);font-size:13px}
+.route-preview{background:var(--panel2);border:1px solid var(--border);border-radius:9px;padding:10px;font-size:12px;line-height:1.6;margin-bottom:12px;white-space:pre-wrap}
+button{font:inherit;font-size:13px;border-radius:9px;border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:linear-gradient(135deg,var(--accent),#5243c2);border-color:transparent;color:#fff;font-weight:600;width:100%}
+.task-list{display:flex;flex-direction:column;gap:8px}
+.task-item{text-align:left;width:100%;line-height:1.45}
+.task-item.active{border-color:var(--accent);background:rgba(108,92,231,.14)}
+.task-item .goal{font-weight:600;font-size:13px;display:block}
+.meta{color:var(--muted);font-size:11px}
+.pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700;background:var(--panel2);border:1px solid var(--border)}
+.pill.done{color:var(--green)}.pill.failed{color:var(--danger)}.pill.review{color:var(--amber)}.pill.running{color:var(--blue)}
+.muted{color:var(--muted);font-size:13px}
+.detail h3{font-size:15px;margin-bottom:8px;line-height:1.45}
+.kv{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:12px;white-space:pre-wrap}
+.meter{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.meter>div{height:100%;background:var(--green);transition:width .2s}
+.meter>div.warn{background:var(--amber)}.meter>div.over{background:var(--danger)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.actions a{color:var(--blue);font-size:13px;align-self:center}
+pre.prompt{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:11px;font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-word;margin:8px 0}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--text);margin-bottom:6px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(16px);background:#1f2433;border:1px solid var(--border);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+.pipeline{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px}
+.stage{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:9px 11px}
+.stage-no{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:rgba(108,92,231,.25);color:#c4b5fd;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.stage-body{flex:1;display:flex;flex-direction:column;gap:1px;font-size:13px;min-width:0}
+.stage-budget{text-align:right;font-size:12px;font-weight:700;color:var(--blue);flex-shrink:0}
+.detail h2{font-size:13px;margin:14px 0 6px}
+details{margin:8px 0}
+summary{cursor:pointer;font-size:12px;color:var(--muted)}

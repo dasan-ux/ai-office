@@ -1,0 +1,11 @@
+{
+  "description": "Token-saving 3-AI verification loop (Gemini + Muse + Pickle)",
+  "name": "ai-office-v2",
+  "private": true,
+  "scripts": {
+    "check": "node --check app.js && node --check lib/router.js && node --check api/coordinate.js && node --check api/webhook.js",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "0.2.1"
+}

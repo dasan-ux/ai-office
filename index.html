@@ -848,25 +848,47 @@
 
     function parseFirebaseConfig(raw) {
       if (!raw || !raw.trim()) return null;
-      let text = raw.trim();
-      const braceStart = text.indexOf("{");
-      const braceEnd = text.lastIndexOf("}");
-      if (braceStart === -1 || braceEnd === -1) throw new Error("중괄호 { ... } 형태의 설정을 붙여넣어 주세요.");
-      text = text.slice(braceStart, braceEnd + 1);
-      // Try strict JSON first
+    
+      const braceStart = raw.indexOf("{");
+      const braceEnd = raw.lastIndexOf("}");
+      if (braceStart === -1 || braceEnd === -1) {
+        throw new Error("중괄호 { ... } 형태의 Firebase Config를 붙여넣어 주세요.");
+      }
+    
+      const block = raw.slice(braceStart, braceEnd + 1);
+    
+      // 1) 표준 JSON 시도
       try {
-        const obj = JSON.parse(text);
-        if (!obj.apiKey || !obj.projectId) throw new Error("apiKey와 projectId가 필요합니다.");
+        const obj = JSON.parse(block);
+        if (!obj.apiKey || !obj.projectId) {
+          throw new Error("apiKey와 projectId가 모두 포함되어야 합니다.");
+        }
         return obj;
-      } catch {
-        // Convert JS object literal keys/quotes to JSON
-        const normalized = text
-          .replace(/\/\/.*$/gm, "")
-          .replace(/,\s*([}\]])/g, "$1")
-          .replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":')
-          .replace(/'([^']*)'/g, '"$1"');
-        const obj = JSON.parse(normalized);
-        if (!obj.apiKey || !obj.projectId) throw new Error("apiKey와 projectId가 필요합니다.");
+      } catch (_) {
+        // 2) JS 객체 리터럴(const firebaseConfig = { ... })에서 필드별 안전 추출
+        const keys = [
+          "apiKey",
+          "authDomain",
+          "databaseURL",
+          "projectId",
+          "storageBucket",
+          "messagingSenderId",
+          "appId",
+          "measurementId"
+        ];
+        const obj = {};
+        for (const key of keys) {
+          const match = block.match(
+            new RegExp(`(?:["']?${key}["']?)\\s*:\\s*["']([^"']+)["']`)
+          );
+          if (match) obj[key] = match[1];
+        }
+    
+        if (!obj.apiKey || !obj.projectId) {
+          throw new Error(
+            "apiKey 또는 projectId를 찾지 못했습니다. Firebase 웹 앱 설정 전체를 다시 복사해 주세요."
+          );
+        }
         return obj;
       }
     }

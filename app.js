@@ -78,6 +78,12 @@ $("createBtn").addEventListener("click", () => {
   tasks.unshift(task);
   activeId = task.id;
   save(); render();
+  // Clear the form so context/flags from this task cannot silently
+  // escalate the NEXT task (e.g. a leftover "심화 추론" check on mobile).
+  ["goal", "criteria", "context", "files"].forEach((id) => { $(id).value = ""; });
+  ["flagDeep", "flagHighRisk", "flagReview", "flagResearch", "flagPractical"]
+    .forEach((id) => { $(id).checked = false; });
+  previewRoute();
   toast("작업 생성 — 라우팅 판정 완료 (AI 토큰 0)");
 });
 
@@ -138,7 +144,7 @@ function renderDetail() {
     ${hasResearch ? `<label class="check"><input type="checkbox" id="groundingToggle" ${t.grounding ? "checked" : ""} /> 🔎 리서치 단계에서 Google Search Grounding 사용 (검색 쿼리당 추가 비용)</label>` : ""}
 
     <div class="actions">
-      <button id="coordBtn" ${t.tier === "rule-only" || budget.exceeded ? "disabled" : ""}>⚡ 코디네이터 호출 (브리프만 전송)</button>
+      <button id="coordBtn" ${t.tier === "rule-only" || !t.pipeline.totalTokenBudget || budget.exceeded ? "disabled" : ""}>⚡ 코디네이터 호출 (브리프만 전송)</button>
       ${hasResearch ? `<button id="researchBtn" ${budget.exceeded ? "disabled" : ""}>🔎 리서치 호출${t.grounding ? " (그라운딩)" : ""}</button>` : ""}
       ${hasPractical ? `<button id="webhookBtn">🚀 Webhook 전송 (Make/n8n)</button>` : ""}
       <button id="copyHandoff">📋 핸드오프 프롬프트 복사</button>

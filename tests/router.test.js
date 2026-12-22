@@ -194,3 +194,28 @@ test("github issue brief carries goal, criteria, budget, agent, pipeline", () =>
   assert.ok(md.includes("토큰 예산") && md.includes("뮤즈"));
   assert.ok(md.includes("파이프라인") && md.includes("그라운딩"));
 });
+
+test("simple sheet recording is rule-only automation, never Pro", () => {
+  const r = classifyTask({ goal: "회의 결과를 구글 시트에 기록해줘" });
+  assert.equal(r.tier, "rule-only");
+  assert.equal(r.agent, "automation");
+  assert.equal(r.tokenBudget, 0);
+  const p = planPipeline({ goal: "회의 결과를 구글 시트에 기록해줘" });
+  assert.deepEqual(p.stages.map((s) => s.id), ["practical"]);
+  assert.equal(p.totalTokenBudget, 0);
+});
+
+test("context keywords do not escalate a simple goal", () => {
+  const r = classifyTask({
+    goal: "회의 결과를 구글 시트에 기록해줘",
+    context: "아키텍처 설계와 결제 보안 디버깅 논의 결과",
+  });
+  assert.equal(r.tier, "rule-only");
+  assert.equal(r.agent, "automation");
+  assert.equal(r.reviewer, null);
+});
+
+test("long context alone does not force Pro", () => {
+  const r = classifyTask({ goal: "이 메모 요약해줘", context: "가".repeat(600) });
+  assert.notEqual(r.tier, "pro");
+});
